@@ -76,30 +76,126 @@ html:not([data-gerak=aktif]) .sp-play{display:block}
 @media(max-width:355px){#gate .org b{font-size:.83rem}#gate .org img{width:23px}#gate .mast p{font-size:.8rem}#gate .login-right{padding:17px}}
 @media(forced-colors:active){#gate .mast h1,.brand b{color:CanvasText;background:none}.sp-fond,.sp-cadran{display:none}}
 html:is(.sp-enveille,:not([data-gerak=aktif])) :is(.sp-fond *,.sp-cadran *,#gate .mako,#gate .mast h1,.brand b,.sp-flux,.sp-flux i),html:is(.sp-enveille,:not([data-gerak=aktif])) #gate .access .icon:after{animation-play-state:paused!important}
-@media print{.sp-cadran,.sp-jeda,.sp-fond,.sp-flux{display:none!important}}</style>
+@media print{.sp-cadran,.sp-jeda,.sp-fond,.sp-flux{display:none!important}}
+/* Pilihan tampilan SIMPORA */
+:root{color-scheme:light}
+.sp-tools{display:flex;align-items:center;gap:9px;margin-left:auto;flex-shrink:0}
+button.sp-tema{height:42px;min-width:42px;padding:0 14px;display:inline-flex;gap:8px;justify-content:center;align-items:center;border-radius:24px;font-size:.875rem;line-height:1.2;white-space:nowrap;color:#edf6ff;background:#112f4ec9;border:1px solid #c9e6ff66}
+button.sp-tema svg{width:19px;height:19px;flex-shrink:0;color:#ffdb90}
+button.sp-tema:hover,button.sp-tema:focus-visible{background:#234d77;border-color:#b6d9f8}
+#gate .sp-jeda{margin:0;flex-shrink:0}
+.sp-tema .sp-sun,html[data-tema=gelap] .sp-tema .sp-moon{display:none}
+html[data-tema=gelap] .sp-tema .sp-sun{display:block}
+@media(max-width:1000px){
+  #gate .org{gap:8px}
+  #gate .sp-tema span{display:none}
+  #gate .sp-tema{width:38px;min-width:38px;padding:0;height:38px}
+  #gate .sp-tools{gap:7px}
+  #gate .sp-jeda{width:38px;height:38px;flex-basis:38px}
+}
+@media(max-width:374px){
+  #gate .org{gap:6px;margin-inline:5%}
+  #gate .org b{font-size:.83rem}
+  #gate .sp-tools{gap:5px}
+  #gate .sp-tema,#gate .sp-jeda{width:36px;height:36px;min-width:36px;flex-basis:36px}
+}
+@keyframes sp-tenang{to{transform:scale(1.008)}}
+@keyframes sp-samar{to{opacity:.64}}
+@media(prefers-reduced-motion:reduce){
+  #gate .mako{animation:sp-tenang 20s ease-in-out infinite alternate}
+  #gate .sp-vagues{animation:sp-samar 10s ease-in-out infinite alternate}
+  #gate .sp-cadran .sp-anneau,.hero .sp-cadran .sp-anneau{animation-duration:82s}
+  #gate .sp-cadran .sp-orbe,.hero .sp-cadran .sp-orbe{animation-duration:26s}
+  #gate .sp-cadran .sp-radar,.hero .sp-cadran .sp-radar{animation-duration:22s}
+  #gate .mast h1,.brand b,#top .sp-flux i{animation-duration:14s}
+}
+@media screen{
+  html[data-tema=terang] #gate{background:radial-gradient(ellipse at 17% 4%,#fff,transparent 58%),radial-gradient(ellipse at 91% 89%,#c6def2,transparent 72%),#e7f1fa}
+  html[data-tema=terang] .sp-fond{background-image:radial-gradient(#2f607b22 1px,transparent 1px)}
+  html[data-tema=terang] .sp-vagues{opacity:.69;stroke:#4e88b8}
+  html[data-tema=terang] .sp-traject-4{stroke:#bb831e}
+  html[data-tema=terang] .sp-traject-12{stroke:#4089c0}
+  html[data-tema=terang] #gate .login-box{border-color:#c9d6e3;box-shadow:0 26px 80px #102f532b,0 8px 18px #1b395809}
+  :root[data-tema=gelap]{color-scheme:dark;--ink:#f1f6fc;--sub:#b2c5d9;--line:#2b4259;--red:#ff909c;--green:#6ce4b7;--light:#091625;--shade:0 7px 22px #020b1629;--sp-panel:#102337;--sp-field:#091a2b;--sp-outline:#47647e;--sp-active:#93d2ff;--sp-hover:#1d3a56;--sp-gold:#ffda8c}
+  html[data-tema=gelap] #gate{background:radial-gradient(ellipse at 8% 24%,#0f3558,transparent 59%),radial-gradient(ellipse at 91% 98%,#102e4b,transparent 65%),#040f1e}
+  html[data-tema=gelap] #gate .login-box{background-color:var(--sp-panel);border-color:#40607c;box-shadow:0 32px 100px #0006,0 0 55px #6db9ff0d}
+  html[data-tema=gelap] .login-right{background:linear-gradient(140deg,#152c43 0%,#0f2236 78%)}
+  html[data-tema=gelap] .eyebrow{color:var(--sp-gold)}
+  html[data-tema=gelap] .access{background:#18334d;border-color:#405e7b;color:var(--ink)}
+  html[data-tema=gelap] .access:hover,html[data-tema=gelap] .access:focus-visible{background:#204361;border-color:#77b6ed}
+  html[data-tema=gelap] .access .icon{background:#214862;color:#a7dbff}
+  html[data-tema=gelap] .access.staff .icon{background:#504022;color:var(--sp-gold)}
+  html[data-tema=gelap] :is(input:not([type=checkbox],[type=range]),select,textarea){color:var(--ink);background-color:var(--sp-field);border-color:var(--sp-outline)}
+  html[data-tema=gelap] :is(input,textarea)::placeholder{color:#9eb5cc;opacity:1}
+  html[data-tema=gelap] :is(input,textarea,select):disabled{background:#182b3e!important;color:#a6bad0;opacity:1}
+  html[data-tema=gelap] :is(input,textarea,select):focus-visible,html[data-tema=gelap] :is(a,button):focus-visible{outline-color:#82c9ff}
+  html[data-tema=gelap] input:autofill{box-shadow:inset 0 0 0 100px #152b43;-webkit-text-fill-color:#fff}
+  html[data-tema=gelap] :is(.link,.eye button,details[open] summary){color:var(--sp-active)}
+  html[data-tema=gelap] .btn{background:#203952;color:#edf5ff;border-color:var(--sp-outline)}
+  html[data-tema=gelap] .btn:not(:disabled):hover{background:#26496c;border-color:#6b98bc}
+  html[data-tema=gelap] .primary{background:#9ed6ff!important;color:#08213a!important;border-color:#97cbf3!important}
+  html[data-tema=gelap] .primary:not(:disabled):hover{background:#bce4ff!important}
+  html[data-tema=gelap] .gold{color:#322400!important}
+  html[data-tema=gelap] .note{background:#193b57;color:#cae8ff}
+  html[data-tema=gelap] .warn,html[data-tema=gelap] .pill.wait{background:#493a1d;color:#ffe09e}
+  html[data-tema=gelap] .alert,html[data-tema=gelap] .pill.bad{background:#4a2231;color:#ffb0b9!important}
+  html[data-tema=gelap] .success,html[data-tema=gelap] .pill.ok{background:#103e37;color:#91efcc!important}
+  html[data-tema=gelap] .pill{background:#233d55;color:#d2e2f2}
+  html[data-tema=gelap] :is(.good,.ok){color:#6ce4b7!important}
+  html[data-tema=gelap] :is(.bad,.danger){color:#ff99a2!important}
+  html[data-tema=gelap] input[type=checkbox],html[data-tema=gelap] input[type=range]{accent-color:#76c6f8}
+}
+</style>
 <script>
 function simporaGerak(){
   const html=document.documentElement;
-  const sistem=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const simpan='simpora.gerak.1';
-  let pilihan=new URLSearchParams(location.search).get('gerak');
-  if(!['aktif','jeda'].includes(pilihan)){
-    pilihan=null;
-    try{pilihan=localStorage.getItem(simpan)}catch{}
-  }else{try{localStorage.setItem(simpan,pilihan)}catch{}}
-  const jalan=()=>pilihan==='aktif'||(pilihan!=='jeda'&&!sistem.matches);
-  const judul=()=>jalan()?'Jeda animasi':'Putar animasi';
+  // Jeda hanya berlaku selama halaman ini terbuka.
+  let berjalan=true;
+  const judul=()=>berjalan?'Jeda animasi':'Putar animasi';
+  const warna=window.matchMedia?.('(prefers-color-scheme: dark)');
+  const kunci='simpora.tema.v1';
+  const valid=t=>t==='gelap'||t==='terang';
+  function baca(){
+    try{
+      const t=JSON.parse(localStorage.getItem(kunci));
+      if(valid(t?.mode)&&Number.isSafeInteger(t.waktu))return t
+    }catch{}
+    return null
+  }
+  let pilih=baca();
+  function simpan(t){
+    pilih=t;
+    try{localStorage.setItem(kunci,JSON.stringify(t))}catch{}
+  }
+  // Portal GitHub dan aplikasi berbagi pilihan warna melalui fragmen lokal.
+  const dariPortal=location.hash.match(/^#tema=(terang|gelap)\.(\d{13})$/);
+  if(dariPortal){
+    const waktu=Number(dariPortal[2]);
+    if((!pilih||waktu>pilih.waktu)&&waktu<=Date.now()+60000)simpan({mode:dariPortal[1],waktu});
+    try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+  }
+  const gelap=()=>pilih?pilih.mode==='gelap':Boolean(warna?.matches);
+  const namaTema=()=>gelap()?'Mode terang':'Mode gelap';
+  const ikonTema='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g class="sp-sun"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.7v2.2M12 20.1v2.2M1.7 12h2.2M20.1 12h2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></g><path class="sp-moon" d="M20.9 14A9.25 9.25 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"/></svg>';
+  const tema=()=>'<button type="button" class="sp-tema" aria-label="'+namaTema()+'" title="'+namaTema()+'">'+ikonTema+'<span>'+namaTema()+'</span></button>';
   const tombol=()=>'<button class="sp-jeda" type="button" title="'+judul()+'" aria-label="'+judul()+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="sp-stop" d="M5 5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm9 0a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z"/><path class="sp-play" d="M6.5 4.8q0-2 2-1l12 7q1.8 1.2 0 2.4l-12 7q-2 1-2-1Z"/></svg></button>';
   function sinkron(){
-    html.dataset.gerak=jalan()?'aktif':'jeda';
+    html.dataset.gerak=berjalan?'aktif':'jeda';
+    html.dataset.tema=gelap()?'gelap':'terang';
     document.querySelectorAll('.sp-jeda').forEach(el=>{
       el.title=judul();el.setAttribute('aria-label',judul())
     });
+    document.querySelectorAll('.sp-tema').forEach(el=>{
+      el.title=namaTema();el.setAttribute('aria-label',namaTema());
+      el.querySelector('span').textContent=namaTema()
+    });
     document.querySelectorAll('#login a.access').forEach(el=>{
       const url=new URL(el.href);
-      if(pilihan==='jeda'||pilihan==='aktif')url.searchParams.set('gerak',pilihan);
+      url.hash=pilih?'tema='+pilih.mode+'.'+pilih.waktu:'';
       el.href=url.href
-    })
+    });
+    const bar=document.querySelector('meta[name="theme-color"]');
+    if(bar)bar.content=gelap()?'#081726':'#e9f2fa';
   }
   function latar(){
     let biru='',emas='';
@@ -121,19 +217,21 @@ function simporaGerak(){
   const cercle=orbite();
   gate.insertAdjacentHTML('afterbegin',latar());
   cover.insertAdjacentHTML('beforeend',cercle);
-  cover.querySelector('.org').insertAdjacentHTML('beforeend',tombol());
+  cover.querySelector('.org').insertAdjacentHTML('beforeend','<div class="sp-tools">'+tema()+tombol()+'</div>');
   document.addEventListener('click',ev=>{
-    if(!ev.target.closest?.('.sp-jeda'))return;
-    pilihan=jalan()?'jeda':'aktif';
-    try{localStorage.setItem(simpan,pilihan)}catch{}
+    if(ev.target.closest?.('.sp-tema'))simpan({mode:gelap()?'terang':'gelap',waktu:Date.now()});
+    else if(ev.target.closest?.('.sp-jeda'))berjalan=!berjalan;
+    else return;
     sinkron()
   });
-  if(sistem.addEventListener)sistem.addEventListener('change',sinkron);
-  else if(sistem.addListener)sistem.addListener(sinkron);
+  if(warna?.addEventListener)warna.addEventListener('change',sinkron);
+  else if(warna?.addListener)warna.addListener(sinkron);
+  window.addEventListener('storage',e=>{if(e.key===kunci){pilih=baca();sinkron()}});
   const onglet=()=>html.classList.toggle('sp-enveille',document.hidden);
   document.addEventListener('visibilitychange',onglet);
+  window.addEventListener('pageshow',e=>{if(e.persisted){berjalan=true;pilih=baca()||pilih;sinkron();onglet()}});
   sinkron();onglet();
-  return {tombol,cercle}
+  return {tombol,cercle,tema}
 }
 document.addEventListener('DOMContentLoaded',simporaGerak,{once:true});
 </script>
