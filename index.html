@@ -26,6 +26,117 @@ h1,h2,h3{letter-spacing:-.032em;line-height:1.25}h1{font-size:clamp(1.55rem,3vw,
 .access{display:flex;padding:17px 16px;border:1px solid #d6e1ea;border-radius:14px;text-align:left;justify-content:flex-start;gap:14px;background:white;color:var(--ink);width:100%;font-size:.975rem}.access small{font-weight:400;margin-top:3px}.access:hover{background:#f3f8fc;border-color:#86a4bf}.access .icon{width:44px;height:46px;display:grid;place-items:center;flex-shrink:0;background:#e9f1f9;color:#144679;border-radius:13px}.access.staff .icon{background:#fff0ca;color:#8a5a0b}.access .icon .ico{width:24px;height:24px}
 .eye{position:relative}.eye input{padding-right:44px!important}.eye button{position:absolute;right:0;top:0;bottom:0;padding:10px;color:var(--sub)}
 @media(max-width:740px){#gate{padding:15px}.login-box{grid-template-columns:1fr;max-width:480px}.login-right{padding:22px;gap:20px}.cover .org{margin-top:14px}.cover .mast{margin-bottom:16px}.cover .mako{margin:-7% 0 -11%}.cover .mast h1{font-size:1.9rem}.cover .org img{width:27px}#login{gap:14px}#login h2{font-size:1.4rem}.access{padding:12px;font-size:.9rem}}a.access{text-decoration:none;font-weight:700;align-items:center}a.access:focus-visible{outline:3px solid #3198e0;outline-offset:3px}a.access small{font-size:14px}</style>
+<style data-simpora="gerak">/* SIMPORA • gerak identitas */
+#gate{position:relative;isolation:isolate;background:radial-gradient(ellipse at 8% 24%,#123d63 0,transparent 57%),radial-gradient(ellipse at 91% 98%,#103552 0,transparent 60%),#06192d}
+.sp-fond,.sp-fond i,.sp-cadran,.sp-cadran>*,.sp-vagues{position:absolute;display:block;pointer-events:none;user-select:none}
+.sp-fond{inset:0;overflow:hidden;z-index:-1;background-image:radial-gradient(#bde0ff20 1px,transparent 1px);background-size:26px 26px}
+.sp-fond i{width:55%;height:67%;top:-38%;right:-5%;background:radial-gradient(ellipse,#71beff36,transparent 68%);animation:sp-lueur 16s ease-in-out infinite alternate}
+.sp-vagues{width:116%;height:80%;left:-9%;bottom:-18%;opacity:.85;animation:sp-vague 12s ease-in-out infinite alternate}
+.sp-traject{stroke-dasharray:2 7 70 921;stroke-dashoffset:-15;animation:sp-fil 12s linear infinite}
+.sp-traject-12{stroke-dasharray:45 8 2 945;animation-direction:reverse;animation-duration:17s;animation-delay:-6s}
+#gate .login-box{border-color:#bfdfff40;box-shadow:0 32px 100px #0005,0 0 55px #6db9ff13;background-clip:padding-box}
+#gate .cover{background:linear-gradient(155deg,#0d2a46,#0b2038 31%,#0b2038 72%,#0d3052)}
+#gate .org{z-index:3}
+#gate .mako{animation:sp-photo 13s ease-in-out infinite alternate;transform-origin:55% center}
+#gate .mast h1,.brand b{width:fit-content;background-image:linear-gradient(108deg,#fff 14%,#fff 36%,#fdd280 45%,#fff8db 48%,#ffd278 51%,#fff 60%,#fff 86%);background-size:360% 100%;background-position:100% center;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sp-eclat 7.2s ease-in-out infinite}
+@supports not (background-clip:text){#gate .mast h1,.brand b{background:none;color:white}}
+.sp-cadran{width:clamp(132px,36%,265px);aspect-ratio:1;right:-4.8%;bottom:-4.2%;z-index:0;opacity:.85;border-radius:50%;background:radial-gradient(circle,#26608e6b,transparent 70%)}
+.sp-cadran>*{inset:0;width:100%;height:100%;border-radius:50%}
+.sp-cadran .sp-anneau{animation:sp-tour 38s linear infinite reverse}
+.sp-cadran .sp-orbe{animation:sp-tour 9s linear infinite}
+.sp-cadran .sp-radar{inset:12%;width:76%;height:76%;background:conic-gradient(from 10deg,transparent 69%,#73bff509 74%,#76ceff4d 98%,#a5e4ff9c 99.7%,transparent);animation:sp-tour 7s linear infinite}
+.sp-cadran .sp-balise{inset:48%;width:4%;height:4%;background:#ffe19e;box-shadow:0 0 0 5px #ffce6d33,0 0 13px #ffcd65;animation:sp-balise 3.2s ease-in-out infinite}
+.sp-jeda{background:#112f4ec9;color:#e9f4ff;flex:0 0 42px;width:42px;height:42px;border:1px solid #c9e6ff66;border-radius:50%;margin-left:auto;align-self:center;position:relative}
+.sp-jeda:hover,.sp-jeda:focus-visible{color:white;background:#264d76;border-color:#b6d9f8}
+.sp-jeda svg{width:18px;height:18px;pointer-events:none}
+.sp-jeda .sp-play,html:not([data-gerak=aktif]) .sp-stop{display:none}
+html:not([data-gerak=aktif]) .sp-play{display:block}
+#gate .access .icon{position:relative;isolation:isolate}
+#gate .access .icon:after{content:"";position:absolute;inset:0;border:1.5px solid currentColor;border-radius:inherit;opacity:0;animation:sp-battement 6s ease-out infinite;pointer-events:none}
+#gate .access.staff .icon:after{animation-delay:-3s}
+@keyframes sp-tour{to{transform:rotate(360deg)}}
+@keyframes sp-eclat{0%,12%{background-position:100% 50%}64%,100%{background-position:0 50%}}
+@keyframes sp-fil{to{stroke-dashoffset:-1015}}
+@keyframes sp-vague{0%{transform:translate(-2%,4%) rotate(-3deg)}100%{transform:translate(3%,-7%) rotate(3deg)}}
+@keyframes sp-lueur{to{transform:translate(-80%,15%);opacity:.5}}
+@keyframes sp-balise{0%,100%{transform:scale(.78);opacity:.65}50%{transform:scale(1.18);opacity:1}}
+@keyframes sp-battement{0%{transform:scale(1);opacity:0}6%{opacity:.36}34%,100%{opacity:0;transform:scale(1.37)}}
+@keyframes sp-photo{from{transform:scale(1)}to{transform:scale(1.042)}}
+@media(max-width:740px){
+  #gate{padding:clamp(10px,3vw,16px)}
+  #gate .mako{margin:-5% 0 -9%}
+  #gate .mast{padding-right:15%}
+  #gate .mast p{max-width:29ch;text-wrap:balance;line-height:1.42}
+  #gate .sp-cadran{right:-6%;bottom:-4%;width:32%;opacity:.83}
+  #gate .org{gap:9px}
+  #gate .sp-vagues{bottom:1%;height:55%}
+  #gate .sp-jeda{flex-basis:38px;width:38px;height:38px}
+  #gate .org b{font-size:clamp(.88rem,4.2vw,1.08rem)}
+}
+@media(max-width:355px){#gate .org b{font-size:.83rem}#gate .org img{width:23px}#gate .mast p{font-size:.8rem}#gate .login-right{padding:17px}}
+@media(forced-colors:active){#gate .mast h1,.brand b{color:CanvasText;background:none}.sp-fond,.sp-cadran{display:none}}
+html:is(.sp-enveille,:not([data-gerak=aktif])) :is(.sp-fond *,.sp-cadran *,#gate .mako,#gate .mast h1,.brand b,.sp-flux,.sp-flux i),html:is(.sp-enveille,:not([data-gerak=aktif])) #gate .access .icon:after{animation-play-state:paused!important}
+@media print{.sp-cadran,.sp-jeda,.sp-fond,.sp-flux{display:none!important}}</style>
+<script>
+function simporaGerak(){
+  const html=document.documentElement;
+  const sistem=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const simpan='simpora.gerak.1';
+  let pilihan=new URLSearchParams(location.search).get('gerak');
+  if(!['aktif','jeda'].includes(pilihan)){
+    pilihan=null;
+    try{pilihan=localStorage.getItem(simpan)}catch{}
+  }else{try{localStorage.setItem(simpan,pilihan)}catch{}}
+  const jalan=()=>pilihan==='aktif'||(pilihan!=='jeda'&&!sistem.matches);
+  const judul=()=>jalan()?'Jeda animasi':'Putar animasi';
+  const tombol=()=>'<button class="sp-jeda" type="button" title="'+judul()+'" aria-label="'+judul()+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="sp-stop" d="M5 5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm9 0a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z"/><path class="sp-play" d="M6.5 4.8q0-2 2-1l12 7q1.8 1.2 0 2.4l-12 7q-2 1-2-1Z"/></svg></button>';
+  function sinkron(){
+    html.dataset.gerak=jalan()?'aktif':'jeda';
+    document.querySelectorAll('.sp-jeda').forEach(el=>{
+      el.title=judul();el.setAttribute('aria-label',judul())
+    });
+    document.querySelectorAll('#login a.access').forEach(el=>{
+      const url=new URL(el.href);
+      if(pilihan==='jeda'||pilihan==='aktif')url.searchParams.set('gerak',pilihan);
+      el.href=url.href
+    })
+  }
+  function latar(){
+    let biru='',emas='';
+    for(let i=0;i<16;i++){
+      const d='M-60 '+(196+i*10)+' C260 '+(276+i*8)+' 345 '+(514-i*12)+' 707 '+(261+i*3)+' S1120 '+(-35+i*18)+' 1480 '+(150+i*14);
+      biru+='<path d="'+d+'" opacity="'+(.18+i*.025).toFixed(2)+'"/>';
+      if(i===4||i===12)emas+='<path d="'+d+'" stroke="'+(i===4?'#ffce70':'#acf4ff')+'" stroke-width="2" stroke-opacity=".9" stroke-linecap="round" pathLength="1000" class="sp-traject sp-traject-'+i+'"/>'
+    }
+    return '<div class="sp-fond" aria-hidden="true"><svg class="sp-vagues" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none" stroke="#4896c6" stroke-width="1">'+biru+emas+'</svg><i></i></div>'
+  }
+  function orbite(){
+    let repere='';
+    for(let i=0;i<24;i++){
+      repere+='<g transform="rotate('+i*15+' 120 120)"><path d="M120 8v'+(i%3?4:9)+'" stroke="#8bc6ee" stroke-width="1.4"/><circle cy="27" cx="120" r="'+(i%3?1.65:2.55)+'" fill="'+(i%3?'#c3e9ff':'#ffcb65')+'"/></g>'
+    }
+    return '<span class="sp-cadran" aria-hidden="true"><i class="sp-radar"></i><svg class="sp-anneau" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="93" stroke="#6392b8" opacity=".6"/>'+repere+'<circle cx="120" cy="120" r="116" stroke="#5da1d5" stroke-dasharray="2 5" opacity=".65"/><path d="M18 90A106 106 0 0 1 134 15M182 207A106 106 0 0 1 96 223" stroke="#efbd69" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="sp-orbe" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="75" stroke="#96dbfa" stroke-opacity=".5"/><circle cx="120" cy="120" r="61" stroke="#9bcff2" stroke-opacity=".5" stroke-dasharray="2.2 6"/><circle cx="120" cy="120" r="39" stroke="#9bcff2" stroke-opacity=".4"/><path d="M45 120a75 75 0 0 1 75-75" stroke="#ffe29c" stroke-width="2.4" stroke-linecap="round"/><circle cx="120" cy="45" r="10" fill="#ffce71" fill-opacity=".24"/><circle cx="120" cy="45" r="4.6" fill="#fff0c1"/><circle cx="120" cy="195" r="3" fill="#a5e5ff"/></svg><i class="sp-balise"></i></span>'
+  }
+  const gate=document.getElementById('gate'),cover=document.getElementById('cover');
+  const cercle=orbite();
+  gate.insertAdjacentHTML('afterbegin',latar());
+  cover.insertAdjacentHTML('beforeend',cercle);
+  cover.querySelector('.org').insertAdjacentHTML('beforeend',tombol());
+  document.addEventListener('click',ev=>{
+    if(!ev.target.closest?.('.sp-jeda'))return;
+    pilihan=jalan()?'jeda':'aktif';
+    try{localStorage.setItem(simpan,pilihan)}catch{}
+    sinkron()
+  });
+  if(sistem.addEventListener)sistem.addEventListener('change',sinkron);
+  else if(sistem.addListener)sistem.addListener(sinkron);
+  const onglet=()=>html.classList.toggle('sp-enveille',document.hidden);
+  document.addEventListener('visibilitychange',onglet);
+  sinkron();onglet();
+  return {tombol,cercle}
+}
+document.addEventListener('DOMContentLoaded',simporaGerak,{once:true});
+</script>
 </head>
 <body>
 <section id="gate">
